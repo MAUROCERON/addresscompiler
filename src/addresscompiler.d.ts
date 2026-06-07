@@ -1,19 +1,19 @@
-declare module "addresscompiler" {
-  export type Item = Address | Group;
+declare namespace AddressCompiler {
+  type Item = Address | Group;
 
-  export interface Address {
+  interface Address {
     name?: string | null;
     address: string;
-  };
+  }
 
-  export interface Group {
+  interface Group {
     name: string;
-    group: Array<Address>;
-  };
-
-  declare const AddressCompiler: {
-    compile: (addresses: Item | Array<Item>) => string;
-  };
-
-  export = AddressCompiler;
+    group: Address[];
+  }
 }
+
+declare const AddressCompiler: {
+  compile(addresses: AddressCompiler.Item | AddressCompiler.Item[]): string;
+};
+
+export = AddressCompiler;
